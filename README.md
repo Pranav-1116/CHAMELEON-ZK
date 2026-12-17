@@ -838,3 +838,18 @@ SOFTWARE.
 ```
 
 ---
+
+## Local dashboard
+
+The optional dashboard runs the existing Rust CLI on your own machine. It requires Node.js 18+ and a release build of the prover:
+
+```bash
+cd ~/chameleon-zk/prover
+cargo build --release
+cd ../frontend
+npm start
+```
+
+Open **http://127.0.0.1:3000**. Generate and verify a multiplication proof, run a simulated threat recommendation, or compare the two backends. The dashboard saves proof files under `prover/output/proofs/`; those files and CLI output include the input values, so use only demo values.
+
+The dashboard is a local development tool, not an authenticated public service. It does not perform persistent morphing, independently re-verify saved proofs, or provide live threat intelligence. Neither available curve is post-quantum secure.
